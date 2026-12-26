@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgroTerra — Emplois agricoles internationaux</title>
+  <meta name="description" content="Offres agricoles vérifiées en Australie, au Canada et en Nouvelle-Zélande.">
+  <meta name="theme-color" content="#2e7d32">
+  <style>
+    :root{--green:#2e7d32;--deep:#1b5e20;--pale:#e8f3e9;--ink:#1f2a24;--muted:#5f6b64;--line:#e2e6e3}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:400 15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+    a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:1080px;margin:auto;padding:0 20px}.header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+    .navrow{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+    .mark{width:34px;height:34px;border-radius:9px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:20px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;text-transform:uppercase}
+    nav{display:flex;align-items:center;gap:16px}nav a{font-size:13px;color:var(--muted)}
+    .lang button{border:0;background:none;color:var(--muted);cursor:pointer;padding:5px}.lang button.active{background:var(--green);color:#fff;border-radius:12px}
+    .hero{background:var(--green);color:#fff;padding:58px 0}.hero h1{max-width:760px;font-size:38px;line-height:1.15;margin:14px 0}.hero p{max-width:650px;color:#eaf4eb}
+    .badge{border:1px solid #a9cbaa;padding:5px 12px;border-radius:20px;font-size:12px}.actions{display:flex;gap:10px;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--green);border-radius:8px;background:var(--green);color:#fff;padding:10px 18px;font-weight:600;cursor:pointer}
+    .btn.white{background:#fff;border-color:#fff;color:var(--deep)}.btn.outline{background:transparent;border-color:#b9d3ba}
+    section{padding:44px 0}.eyebrow{color:#8d6e63;font-size:11px;text-transform:uppercase;letter-spacing:.12em}.title{font-size:27px;margin:5px 0 8px}.sub{color:var(--muted);margin-bottom:22px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-42px;position:relative}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;text-align:center;padding:14px}.stat b{display:block;color:var(--green);font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+    .search{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:28px 0}.search input,.search select,input,select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px;font:inherit}.search input:focus,.search select:focus,input:focus,select:focus,textarea:focus{outline:2px solid var(--green)}
+    .jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.job{border:1px solid var(--line);border-radius:12px;padding:16px}.job h3{margin:8px 0 4px}.meta{color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}.tag{border-radius:20px;background:var(--pale);padding:3px 9px;font-size:12px;color:var(--deep)}
+    .steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:30px 1fr auto;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:14px}.num{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;text-align:center}.step h3{margin:0;font-size:14px}.step p{margin:3px 0;color:var(--muted);font-size:13px}.stamp{color:var(--deep);font-weight:700}
+    table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left}th{font-size:11px;text-transform:uppercase;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid var(--line);border-radius:12px;padding:20px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field label{font-size:13px;font-weight:600}textarea{min-height:85px;resize:vertical}.required{color:#c62828}
+    details{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}.contact{background:#f5f1ea;border-block:1px solid #e4d9cc}.contact-grid{display:flex;justify-content:space-between;gap:20px}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}.links{display:flex;gap:16px;margin-bottom:10px}
+    .toast{border:1px solid #cfe4d2;background:var(--pale);color:var(--deep);padding:12px;border-radius:8px;margin-bottom:14px}.toast.error{border-color:#efbcbc;background:#fdeaea;color:#c62828}
+    .progress{height:8px;border-radius:20px;background:#eef1ef;overflow:hidden}.progress i{display:block;height:100%;background:var(--green)}
+    .admin-row{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}.admin-line{display:flex;gap:8px;align-items:center;margin:6px 0}.admin-line span{width:180px;color:var(--muted);font-size:12px}
+    .wa{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 14px #0002}
+    @media(max-width:760px){nav a.hide{display:none}.hero h1{font-size:29px}.stats,.jobs,.grid,.search{grid-template-columns:1fr 1fr}.stats{margin-top:20px}.contact-grid{display:block}.search{grid-template-columns:1fr}.wrap{padding-inline:14px}}
+  </style>
+</head>
+<body>
+  <header class="header"><div class="wrap navrow">
+    <a class="brand" href="#/"><span class="mark">A</span><span>AgroTerra<small>Emplois internationaux</small></span></a>
+    <nav>
+      <a href="#/" class="hide">Accueil</a><a href="#/offres" class="hide">Offres</a><a href="#/procedure" class="hide">Procédure</a><a href="#/suivi">Suivi</a><a href="#/contact" class="hide">Contact</a>
+      <span class="lang"><button class="active" data-lang="fr">FR</button><button data-lang="en">EN</button><button data-lang="es">ES</button></span>
+    </nav>
+  </div></header>
+  <main id="app"></main>
+  <footer><div class="wrap"><div class="links"><a href="#/">Accueil</a><a href="#/postuler">Postuler</a><a href="#/suivi">Suivi</a><a href="#/contact">Contact</a><a href="#/admin">Back-office</a></div>
+  AgroTerra International — Australie &amp; International · +61 485 934 903 · contact@uni-immigration.online</div></footer>
+  <a class="wa" href="https://wa.me/61485934903" aria-label="WhatsApp">W</a>
+  <script>
+  (()=>{
+    const $=s=>document.querySelector(s), app=$('#app');
+    const steps=[
+      ['Quittance de validation','Achat de quittance de validation pour complément d’acceptation du dossier.',8],
+      ['Permis de travail','Demande et validation du permis de travail.',18],
+      ['Certificat d’hébergement','Demande et validation du certificat d’hébergement.',21],
+      ['Assurance maladie','Souscription à l’assurance maladie pour le séjour.',19],
+      ['Certificat d’acceptation','Certificat d’acceptation sur le territoire australien, canadien ou néo-zélandais.',22]
+    ];
+    const jobs=[
+      ['Ouvrier agricole polyvalent','Queensland, Australie','Production agricole','2 950 €/mois'],
+      ['Technicien d’élevage bovin','Alberta, Canada','Élevage','3 400 €/mois'],
+      ['Conducteur de tracteur','Canterbury, Nouvelle-Zélande','Machinisme','3 100 €/mois'],
+      ['Conditionnement agroalimentaire','Victoria, Australie','Agroalimentaire','2 780 €/mois'],
+      ['Chef de culture maraîchère','Ontario, Canada','Maraîchage','3 850 €/mois'],
+      ['Technicien reproduction','Otago, Nouvelle-Zélande','Élevage','3 250 €/mois']
+    ];
+    const statuses={attente:'En attente',recu:'Reçu',en_cours:'En traitement',approuve:'Approuvé',refuse:'Refusé'};
+    const key='agt_dossiers';
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const get=()=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return[]}};
+    const put=d=>localStorage.setItem(key,JSON.stringify(d));
+    const uid=()=>`AGT-${new Date().getFullYear()}-${Math.floor(1000+Math.random()*9000)}`;
+    function seed(){
+      if(get().length)return;
+      const d=new Date(), ago=n=>new Date(d-864e5*n).toISOString();
+      put([{id:'AGT-2026-0142',nom:'Hounkpe',prenom:'Aline',email:'demo@exemple.com',tel:'+229 90 00 00 00',pays:'Bénin',domaine:'Production agricole',poste:'Technicien de culture',createdAt:ago(9),
+        steps:[{n:1,status:'approuve',date:ago(8),comment:'Quittance confirmée.'},{n:2,status:'approuve',date:ago(6),comment:'Permis validé.'},{n:3,status:'en_cours',date:ago(2),comment:'Dossier en traitement.'},{n:4,status:'recu',date:ago(1),comment:''},{n:5,status:'attente',date:null,comment:''}]}]);
+    }
+    function jobHtml(){
+      return `<div class="jobs">${jobs.map(j=>`<article class="job"><h3>${j[0]}</h3><div class="meta">${j[1]} · ${j[2]}</div><div class="foot"><span class="tag">${j[3]}</span><a href="#/postuler">Postuler</a></div></article>`).join('')}</div>`;
+    }
+    function processHtml(){
+      return `<section id="procedure"><div class="wrap"><p class="eyebrow">Procédure</p><h2 class="title">Candidature en 5 étapes</h2><p class="sub">Chaque étape est validée par notre service immigration. Les frais de traitement sont pris en charge.</p><div class="steps">${steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="stamp">${s[2]} €</div></div>`).join('')}</div><div style="margin-top:14px;padding:14px;border-radius:10px;background:#e8f3e9;display:flex;justify-content:space-between"><b>Total des timbres : 88 €</b><a class="btn" href="#/postuler">Postuler</a></div></div></section>`;
+    }
+    function home(){
+      return `<div class="hero"><div class="wrap"><span class="badge">Recrutement saisonnier vérifié — 3 pays</span><h1>Travaillez dans l’agriculture en Australie, au Canada et en Nouvelle-Zélande</h1><p>Offres vérifiées, procédure accompagnée et frais transparents. Réponse sous 48 heures.</p><div class="actions"><a class="btn white" href="#/postuler">Postuler maintenant</a><a class="btn outline" href="#/suivi">Suivre mon dossier</a></div></div></div>
+      <div class="wrap"><div class="stats"><div class="stat"><b>184</b><span>Offres actives</span></div><div class="stat"><b>2640</b><span>Candidats placés</span></div><div class="stat"><b>48 h</b><span>Réponse</span></div><div class="stat"><b>88 €</b><span>Frais de timbre</span></div></div>
+      <section id="offres"><p class="eyebrow">Offres</p><h2 class="title">Postes à pourvoir</h2>${jobHtml()}</section>${processHtml()}
+      <section><h2 class="title">Questions fréquentes</h2><details><summary>Le timbre est-il remboursable ?</summary><p>Non. Chaque timbre correspond à un droit administratif engagé étape par étape.</p></details><details><summary>Qui paie le visa et le billet ?</summary><p>Le candidat. Ces frais interviennent après les 5 étapes et ne font pas partie des 88 €.</p></details></section></div><div class="contact"><div class="wrap contact-grid"><div><h2 class="title">Une question ? Nous sommes là pour vous</h2><p>Équipe disponible du lundi au samedi en français, anglais et espagnol.</p></div><div><b>+61 485 934 903</b><br><a href="mailto:contact@uni-immigration.online">contact@uni-immigration.online</a><br><a class="btn" href="https://wa.me/61485934903">WhatsApp</a></div></div></div>`;
+    }
+    function apply(){
+      return `<div class="wrap" style="padding-block:36px"><p class="eyebrow">Postuler</p><h1 class="title">Emplois agricoles internationaux</h1><p class="sub">Réponse sous 48 heures ouvrées.</p><div id="msg"></div><form class="card" id="applyForm">
+      <div class="grid"><div class="field"><label>Nom <span class="required">*</span></label><input name="nom" required></div><div class="field"><label>Prénom <span class="required">*</span></label><input name="prenom" required></div>
+      <div class="field"><label>Date de naissance <span class="required">*</span></label><input name="naissance" type="date" required></div><div class="field"><label>Pays de résidence <span class="required">*</span></label><input name="pays" required></div>
+      <div class="field"><label>Email <span class="required">*</span></label><input name="email" type="email" required></div><div class="field"><label>Téléphone <span class="required">*</span></label><input name="tel" required></div>
+      <div class="field"><label>Domaine <span class="required">*</span></label><input name="domaine" required></div><div class="field"><label>Poste souhaité <span class="required">*</span></label><input name="poste" required></div></div>
+      <div class="field"><label>Message</label><textarea name="message"></textarea></div><div class="field"><label><input type="checkbox" name="consent" style="width:auto"> J’accepte que mes données soient traitées pour l’étude de ma candidature.</label></div>
+      <button class="btn" type="submit">Envoyer ma candidature</button></form></div>`;
+    }
+    function track(){
+      return `<div class="wrap" style="padding-block:36px"><p class="eyebrow">Suivi</p><h1 class="title">Suivre votre candidature</h1><form class="card" id="trackForm" style="max-width:700px"><div class="grid"><div class="field"><label>Numéro de dossier</label><input name="id" placeholder="AGT-2026-0142" required></div><div class="field"><label>Email</label><input name="email" type="email" placeholder="demo@exemple.com" required></div></div><button class="btn">Consulter mon dossier</button></form><div id="result"></div></div>`;
+    }
+    function contact(){
+      return `<div class="wrap" style="padding-block:36px"><p class="eyebrow">Contact</p><h1 class="title">Une question ? Nous sommes là pour vous</h1><div class="card" style="max-width:560px"><p><b>Téléphone / WhatsApp :</b><br><a href="tel:+61485934903">+61 485 934 903</a></p><p><b>Email :</b><br><a href="mailto:contact@uni-immigration.online">contact@uni-immigration.online</a></p><p><b>Horaires :</b> lundi – samedi, 8 h – 19 h (AEST)</p><p><b>Langues :</b> français · anglais · espagnol</p><div class="actions"><a class="btn" href="https://wa.me/61485934903">WhatsApp</a><a class="btn" style="background:#fff;color:var(--green);border-color:var(--line)" href="mailto:contact@uni-immigration.online">Email</a></div></div></div>`;
+    }
+    function admin(){
+      if(sessionStorage.getItem('agt_admin')!='1')return `<div class="wrap" style="padding-block:36px"><h1 class="title">Back-office</h1><p>Code de démonstration : admin</p><div class="card" style="max-width:380px"><div class="field"><label>Code d’accès</label><input type="password" id="code"></div><button class="btn" id="login">Entrer</button></div></div>`;
+      const ds=get();return `<div class="wrap" style="padding-block:36px"><div style="display:flex;justify-content:space-between"><h1 class="title">Dossiers (${ds.length})</h1><button class="btn" id="logout">Déconnexion</button></div><div id="msg"></div>${ds.map(d=>`<div class="admin-row" data-id="${esc(d.id)}"><b>${esc(d.id)}</b> — ${esc(d.prenom)} ${esc(d.nom)} · ${esc(d.email)}<div style="height:8px;background:#eee;border-radius:20px;margin:10px 0"><i style="display:block;width:${d.steps.filter(s=>s.status=='approuve').length*20}%;height:100%;background:var(--green);border-radius:20px"></i></div>${d.steps.map(s=>`<div class="admin-line"><span>${s.n}. ${esc(steps[s.n-1][0])}</span><select data-step="${s.n}">${Object.keys(statuses).map(k=>`<option value="${k}" ${s.status==k?'selected':''}>${statuses[k]}</option>`).join('')}</select><input data-comment="${s.n}" value="${esc(s.comment||'')}" style="flex:1"></div>`).join('')}<button class="btn save">Enregistrer</button></div>`).join('')||'<p>Aucun dossier.</p>'}</div>`;
+    }
+    function pct(d){return d.steps.filter(s=>s.status=='approuve').length*20}
+    function render(){
+      const h=location.hash||'#/';
+      document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===(localStorage.getItem('agt_lang')||'fr')));
+      if(h=='#/')app.innerHTML=home();
+      else if(h=='#/offres'||h=='#/procedure'){app.innerHTML=home();setTimeout(()=>document.getElementById(h=='#/procedure'?'procedure':'offres')?.scrollIntoView(),30)}
+      else if(h=='#/postuler')app.innerHTML=apply();
+      else if(h=='#/suivi')app.innerHTML=track();
+      else if(h=='#/contact')app.innerHTML=contact();
+      else if(h=='#/admin')app.innerHTML=admin();
+      else app.innerHTML=home();
+    }
+    document.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(e.target.id=='applyForm'){
+        const fd=new FormData(e.target), data=Object.fromEntries(fd.entries());
+        if(!data.consent){$('#msg').innerHTML='<div class="toast error">Merci de cocher la case de consentement.</div>';return}
+        const d={id:uid(),nom:data.nom,prenom:data.prenom,naissance:data.naissance,pays:data.pays,email:data.email.toLowerCase(),tel:data.tel,domaine:data.domaine,poste:data.poste,message:data.message,createdAt:new Date().toISOString(),steps:Array.from({length:5},(_,i)=>({n:i+1,status:'attente',date:null,comment:''}))};
+        const ds=get();ds.unshift(d);put(ds);$('#msg').innerHTML=`<div class="toast"><b>Candidature enregistrée — dossier ${esc(d.id)}</b><br>Conservez ce numéro pour suivre votre dossier.</div>`;e.target.reset();
+      }
+      if(e.target.id=='trackForm'){
+        const fd=new FormData(e.target),id=fd.get('id').trim().toUpperCase(),email=fd.get('email').trim().toLowerCase(),d=get().find(x=>x.id.toUpperCase()==id&&x.email==email);
+        if(!d){$('#result').innerHTML='<div class="card" style="margin-top:18px"><b>Dossier introuvable.</b><p>Démo : AGT-2026-0142 · demo@exemple.com</p></div>';return}
+        $('#result').innerHTML=`<div class="card" style="margin-top:18px"><b>Dossier ${esc(d.id)}</b> — ${esc(d.prenom)} ${esc(d.nom)}<div class="progress" style="margin:10px 0"><i style="width:${pct(d)}%"></i></div><table><tr><th>Étape</th><th>Statut</th><th>Commentaire</th></tr>${d.steps.map(s=>`<tr><td>${s.n}. ${esc(steps[s.n-1][0])}</td><td>${statuses[s.status]}</td><td>${esc(s.comment||'—')}</td></tr>`).join('')}</table></div>`;
+      }
+    });
+    document.addEventListener('click',e=>{
+      const lb=e.target.closest('[data-lang]');if(lb){localStorage.setItem('agt_lang',lb.dataset.lang);location.reload();return}
+      if(e.target.id=='login'){if($('#code').value=='admin'){sessionStorage.setItem('agt_admin','1');render()}else alert('Code incorrect')}
+      if(e.target.id=='logout'){sessionStorage.removeItem('agt_admin');render()}
+      if(e.target.classList.contains('save')){
+        const row=e.target.closest('.admin-row'),ds=get(),d=ds.find(x=>x.id==row.dataset.id);
+        row.querySelectorAll('[data-step]').forEach(sel=>{const s=d.steps.find(x=>x.n==+sel.dataset.step);s.status=sel.value;if(!s.date)s.date=new Date().toISOString()});
+        row.querySelectorAll('[data-comment]').forEach(inp=>d.steps.find(x=>x.n==+inp.dataset.comment).comment=inp.value.trim());
+        put(ds);$('#msg').innerHTML='<div class="toast">Dossier enregistré.</div>';
+      }
+    });
+    window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+    seed();render();
+  })();
+  </script>
+</body>
+</html>
